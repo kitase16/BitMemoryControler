@@ -96,6 +96,30 @@ Y Capture(const BitMemory<N, T, S>& In, std::size_t P) {// make type by bit sea.
 
 	return C;
 }
+
+
+template<std::size_t CountBit, class T = std::uint8_t, std::size_t SisC = sizeof(T)* MinIntBit>
+struct BitMemoryPointer {
+	BitMemory<CountBit, T, SisC>* MemoryP = nullptr_t;
+	std::size_t Head = 0;
+	std::size_t Len = 0;
+};
+/** /
+template<std::size_t CountBit, class T = std::uint8_t, std::size_t SisC = sizeof(T)* MinIntBit>
+struct BitMemoryPointer_Const {
+	const BitMemory<CountBit, T, SisC>* MemoryP = nullptr_t;
+	const std::size_t Head = 0;
+	const std::size_t Len = 0;
+};
+/**/
+template<std::size_t N,class T,std::size_t S>
+BitMemoryPointer<N,T,S> GetPointer(const BitMemory<N, T, S>& In, std::size_t P,std::size_t Sz) {//get
+	return { &In,P,Sz };
+}
+
+
+
+
 template<std::size_t ByteCount=1024>
 struct MemoryControler {
 	BitMemory<ByteCount*8> Memory;
